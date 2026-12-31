@@ -1,11 +1,15 @@
-# Start with a base image containing Java runtime
-FROM openjdk:17-jdk-slim
 
-# Add a volume pointing to /tmp
-VOLUME /tmp
+# Java 17 runtime
+FROM eclipse-temurin:17-jre
 
-# Copy the jar file
-COPY target/*.jar app.jar
+# Working directory
+WORKDIR /app
 
-# Run the jar file
-ENTRYPOINT ["java","-jar","/app.jar"]
+# Copy Spring Boot JAR
+COPY target/spring-boot-jenkins-docker-1.0.0.jar app.jar
+
+# Application port
+EXPOSE 8080
+
+# Run Spring Boot application
+ENTRYPOINT ["java", "-jar", "app.jar"]
